@@ -5,8 +5,11 @@
 // house. This program's only job is to place that image where the
 // sealed scorer reads it, and to refuse to run if the image is missing
 // or the wrong size, so a broken entry never ships silently.
-// The size check is the whole point: a truncated PNG would score zero,
-// so this fails loudly instead of shipping a broken entry.
+// The size check is the whole point: the gate requires exactly
+// 1024x1024 pixels and at most 1 MiB, so a truncated PNG would score
+// zero — this fails loudly instead of shipping a broken entry.
+// OUT_DIR honours MAKEFUN_OUTPUT_DIR so the same program runs both
+// locally (for a test run) and in the grader's sandbox (/output).
 import { copyFileSync, mkdirSync, statSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
